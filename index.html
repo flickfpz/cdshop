@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpinShop — CD Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-disc">💿</span>
+        <span class="logo-text">SPINSHOP</span>
+      </div>
+      <button class="cart-btn" id="cartToggle">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-eyebrow">🎵 Spinning since forever</div>
+      <h1 class="hero-title">Buy CDs.<br/><span class="gradient-text">Feel the music.</span></h1>
+      <p class="hero-sub">Base price <strong>€3.00</strong> + <strong>€1.00</strong> per track. No streams. No nonsense.</p>
+    </section>
+
+    <section class="catalog" id="catalog">
+
+      <!-- ── CARD 1: Custom CD Builder ── -->
+      <article class="cd-card regular">
+        <div class="cd-cover" id="customCover">
+          <div class="vinyl" id="customVinyl">
+            <div class="vinyl-label" id="customLabel">
+              <span class="vinyl-label-text" id="customLabelText">YOUR<br/>MIX</span>
+            </div>
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+
+        <div class="cd-info">
+          <div class="cd-genre">Custom CD Builder</div>
+          <div class="cd-title">Build Your Mix</div>
+          <div class="cd-artist">Any songs, any amount</div>
+
+          <!-- Song input -->
+          <div class="builder">
+            <div class="builder-input-row">
+              <input
+                type="text"
+                id="songInput"
+                class="song-input"
+                placeholder="Enter a song name…"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <button class="song-add-btn" id="songAddBtn" aria-label="Add song">+</button>
+            </div>
+            <ul class="song-list" id="songList"></ul>
+          </div>
+        </div>
+
+        <div class="cd-price-block">
+          <div class="price-row">
+            <div>
+              <div class="price-formula">€3 base + €1 × <span id="trackCount">0</span> tracks</div>
+              <div class="cd-price" id="customPrice">€3.00</div>
+            </div>
+            <div class="cd-price-breakdown">Minimum €3<br/>Add songs to increase</div>
+          </div>
+          <button class="add-btn" id="customAddBtn">Add to Cart</button>
+        </div>
+      </article>
+
+      <!-- ── CARD 2: Slipknot 1999 ── -->
+      <article class="cd-card deal">
+        <div class="deal-badge">🔥 Deal</div>
+
+        <div class="cd-cover">
+          <div class="vinyl slipknot-vinyl">
+            <!-- Cover art is shown as background on the label -->
+            <div class="vinyl-label slipknot-label">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/en/2/2e/Slipknot_-_Slipknot_%281999%29.jpg"
+                alt="Slipknot 1999 album cover"
+                class="vinyl-cover-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+              />
+              <span class="vinyl-label-fallback">SK<br/>1999</span>
+            </div>
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+
+        <div class="cd-info">
+          <div class="cd-genre">Nu-Metal / Heavy</div>
+          <div class="cd-title">Slipknot</div>
+          <div class="cd-artist">Slipknot</div>
+          <div class="cd-meta">
+            <span class="cd-tracks">🎵 14 tracks</span>
+            <span class="cd-year">1999</span>
+          </div>
+
+          <!-- Tracklist -->
+          <div class="tracklist">
+            <div class="tracklist-header">Tracklist</div>
+            <ol class="tracklist-ol" id="slipknotTracks"></ol>
+          </div>
+        </div>
+
+        <div class="cd-price-block">
+          <div class="price-row">
+            <div>
+              <div class="cd-price-old">€17.00</div>
+              <div class="cd-price deal-price">€10.00</div>
+            </div>
+            <div class="cd-price-breakdown deal-save">You save €7.00<br/>vs regular price</div>
+          </div>
+          <button class="add-btn deal-btn" id="slipknotAddBtn">GET THE DEAL</button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Cart sidebar -->
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="cart-total" id="cartTotal">€0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>
+        <span>Checkout</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Checkout modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-disc">💿</div>
+      <h2>Order placed!</h2>
+      <p>Your CDs are being pressed and shipped with love.</p>
+      <button class="modal-close" id="modalClose">Back to browsing</button>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+</body>
+</html>
