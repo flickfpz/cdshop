@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpinShop — Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo" style="text-decoration:none;">
+        <span class="logo-disc">💿</span>
+        <span class="logo-text">SPINSHOP</span>
+      </a>
+      <div class="order-step-label">Checkout</div>
+    </div>
+  </header>
+
+  <main class="order-main">
+
+    <div class="order-grid">
+
+      <!-- ── LEFT: Order Form ── -->
+      <section class="order-form-section">
+        <h2 class="section-title">Shipping Details</h2>
+
+        <form id="orderForm" novalidate>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" placeholder="John" required autocomplete="given-name" />
+              <span class="field-error" id="err-firstName"></span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" placeholder="Doe" required autocomplete="family-name" />
+              <span class="field-error" id="err-lastName"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@example.com" required autocomplete="email" />
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" placeholder="+1 555 000 0000" autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Street address</label>
+            <input type="text" id="address" placeholder="123 Main St" required autocomplete="street-address" />
+            <span class="field-error" id="err-address"></span>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="Amsterdam" required autocomplete="address-level2" />
+              <span class="field-error" id="err-city"></span>
+            </div>
+            <div class="form-group">
+              <label for="zip">Postal code</label>
+              <input type="text" id="zip" placeholder="1234 AB" required autocomplete="postal-code" />
+              <span class="field-error" id="err-zip"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" required autocomplete="country">
+              <option value="">Select a country…</option>
+              <option value="NL">Netherlands</option>
+              <option value="BE">Belgium</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <span class="field-error" id="err-country"></span>
+          </div>
+
+          <h2 class="section-title" style="margin-top:32px;">Payment</h2>
+
+          <div class="form-group">
+            <label for="cardName">Name on card</label>
+            <input type="text" id="cardName" placeholder="John Doe" required autocomplete="cc-name" />
+            <span class="field-error" id="err-cardName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cardNumber">Card number</label>
+            <div class="card-input-wrap">
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456"
+                maxlength="19" required autocomplete="cc-number" inputmode="numeric" />
+              <span class="card-icons">💳</span>
+            </div>
+            <span class="field-error" id="err-cardNumber"></span>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="cardExpiry">Expiry</label>
+              <input type="text" id="cardExpiry" placeholder="MM / YY"
+                maxlength="7" required autocomplete="cc-exp" inputmode="numeric" />
+              <span class="field-error" id="err-cardExpiry"></span>
+            </div>
+            <div class="form-group">
+              <label for="cardCvc">CVC</label>
+              <input type="text" id="cardCvc" placeholder="123"
+                maxlength="4" required autocomplete="cc-csc" inputmode="numeric" />
+              <span class="field-error" id="err-cardCvc"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="place-order-btn" id="placeOrderBtn">
+            <span id="placeOrderLabel">Place Order</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- ── RIGHT: Order Summary ── -->
+      <aside class="order-summary-section">
+        <h2 class="section-title">Order Summary</h2>
+
+        <div id="summaryItems" class="summary-items">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">€0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span class="summary-free">Free 🎉</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row summary-total-row">
+            <span>Total</span>
+            <span id="summaryTotal">€0.00</span>
+          </div>
+        </div>
+
+        <div class="summary-trust">
+          <span>🔒 Secure checkout</span>
+          <span>💿 Ships in 3–5 days</span>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Success overlay -->
+  <div class="modal-overlay" id="successOverlay">
+    <div class="modal success-modal">
+      <div class="modal-disc">🎉</div>
+      <h2>Order confirmed!</h2>
+      <p id="successMsg">Thanks! Your CDs are being pressed.<br/>Check your email for the confirmation.</p>
+      <button class="modal-close" id="successClose" onclick="window.location.href='index.html'">
+        Back to Store
+      </button>
+    </div>
+  </div>
+
+  <script src="order.js"></script>
+</body>
+</html>

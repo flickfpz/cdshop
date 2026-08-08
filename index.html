@@ -51,7 +51,7 @@
         <div class="cd-info">
           <div class="cd-genre">Custom CD Builder</div>
           <div class="cd-title">Build Your Mix</div>
-          <div class="cd-artist">Any songs, any amount</div>
+          <div class="cd-artist">Any songs, any amount — click ▶ to preview</div>
 
           <!-- Song input -->
           <div class="builder">
@@ -113,7 +113,7 @@
 
           <!-- Tracklist -->
           <div class="tracklist">
-            <div class="tracklist-header">Tracklist</div>
+            <div class="tracklist-header">Tracklist — click ▶ to preview</div>
             <ol class="tracklist-ol" id="slipknotTracks"></ol>
           </div>
         </div>
@@ -163,6 +163,29 @@
     </div>
   </div>
 
+  <!-- ── Music Player ── -->
+  <!-- YouTube IFrame API requires HTTP (not file://). Run: node server.js -->
+  <div class="player-bar" id="playerBar">
+    <div class="player-info">
+      <div class="player-disc" id="playerDisc">💿</div>
+      <div class="player-meta">
+        <div class="player-title" id="playerTitle">Nothing playing</div>
+        <div class="player-artist" id="playerArtist">Hit ▶ on any track to preview</div>
+      </div>
+    </div>
+    <div class="player-center">
+      <!-- YouTube player mounts here -->
+      <div id="ytPlayer"></div>
+      <div class="player-loading" id="playerLoading">
+        <span class="loading-spinner"></span>
+        <span>Loading…</span>
+      </div>
+    </div>
+    <button class="player-close" id="playerClose" aria-label="Close player">✕</button>
+  </div>
+
+  <!-- YouTube IFrame API — loaded async, sets window.onYouTubeIframeAPIReady -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="store.js"></script>
 </body>
 </html>
